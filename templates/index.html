@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen AI | Document Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="glass-container">
+        <div class="header">
+            <div class="logo">✨</div>
+            <h1>NextGen Doc Agent</h1>
+            <p>Multi-Agent Orchestration Engine</p>
+        </div>
+
+        <div class="form-group">
+            <label for="topic">Document Prompt</label>
+            <textarea id="topic" rows="4" placeholder="Enter your topic..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="format">Output Format</label>
+            <select id="format">
+                <option value="docx">Word Document (.docx)</option>
+                <option value="pdf">Academic PDF (.pdf)</option>
+                <option value="txt">Plain Text (.txt)</option>
+            </select>
+        </div>
+
+        <button type="button" id="generateBtn" onclick="generateDocument()">
+            <span id="btnText">Generate Document</span>
+            <div id="btnSpinner" class="spinner hidden"></div>
+        </button>
+
+        <div id="statusMessage" class="status-message hidden">
+            <p>🤖 Agents are writing your document...</p>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+        </div>
+
+        <div id="resultCard" class="result-card hidden">
+            <div class="divider"></div>
+            <h3>✅ Generation Successful</h3>
+            <p>Your file is ready for download:</p>
+            <div id="fileNameDisplay" class="file-name-badge">filename.pdf</div>
+            <button id="downloadBtn" class="download-btn">📥 Download Folder</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

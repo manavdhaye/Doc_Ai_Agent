@@ -1,0 +1,9 @@
+flask
+langgraph
+langchain-google-genai
+langchain-groq
+langchain-tavily
+pydantic
+python-docx
+python-dotenv
+comtypes
